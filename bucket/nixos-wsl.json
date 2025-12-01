@@ -1,0 +1,33 @@
+{
+    "version": "24.05",
+    "description": "NixOS WSL - NixOS distribution for Windows Subsystem for Linux",
+    "homepage": "https://github.com/nix-community/NixOS-WSL",
+    "license": "Apache-2.0",
+    "notes": [
+        "This package provides the NixOS WSL rootfs.",
+        "",
+        "To install NixOS:",
+        "  1. Ensure WSL is enabled",
+        "  2. Run: wsl --import NixOS $env:USERPROFILE\\NixOS $dir\\nixos.tar.gz --version 2",
+        "",
+        "Or use FastOS Setup for automatic installation:",
+        "  fastos"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nix-community/NixOS-WSL/releases/download/24.05-5c211b6/nixos-wsl.tar.gz",
+            "hash": "sha256:HASH_HERE"
+        }
+    },
+    "checkver": {
+        "github": "https://github.com/nix-community/NixOS-WSL",
+        "regex": "tag/([\\d.]+-[a-f0-9]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nix-community/NixOS-WSL/releases/download/$version/nixos-wsl.tar.gz"
+            }
+        }
+    }
+}
